@@ -240,18 +240,22 @@ class TrackingInput(Intake):
         default=None,
     )
     field_5: str | None = Field(
-        alias='登记编号',
+        alias='节点类型',
         default=None,
     )
     field_6: str | None = Field(
-        alias='负责人',
+        alias='登记编号',
         default=None,
     )
     field_7: str | None = Field(
-        alias='生效版本',
+        alias='负责人',
         default=None,
     )
     field_8: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_9: str | None = Field(
         alias='备注说明',
         default=None,
     )
@@ -636,18 +640,66 @@ class UrgeInput(Intake):
         default=None,
     )
     field_5: str | None = Field(
-        alias='登记编号',
+        alias='接收方',
         default=None,
     )
     field_6: str | None = Field(
-        alias='负责人',
+        alias='登记编号',
         default=None,
     )
     field_7: str | None = Field(
-        alias='生效版本',
+        alias='负责人',
         default=None,
     )
     field_8: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_9: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
+class UrgeReceiptInput(Intake):
+    '货主在到站催办回执中核对接收方和送达结果，由负责人执行确认回执。'
+    field_1: str = Field(
+        alias='催办编号',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='关联运单',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='接收方',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='送达结果',
+        min_length=1,
+    )
+    field_5: str | None = Field(
+        alias='重投来源',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='投递编号',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_9: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_10: str | None = Field(
         alias='备注说明',
         default=None,
     )
@@ -672,4 +724,5 @@ PAYLOADS = {
     'return_goods': ReturnGoodsInput,
     'performance': PerformanceInput,
     'urge': UrgeInput,
+    'urge_receipt': UrgeReceiptInput,
 }
